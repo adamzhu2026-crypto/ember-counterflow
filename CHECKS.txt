@@ -1,0 +1,49 @@
+Blender 4.5.18 LTS | EEVEE | Windows x64 / 2026-12-28
+blender -b --factory-startup --disable-autoexec 01_project/EMBER.blend --python-exit-code 13 -t 5 --python 01_project/verify.py -- images
+PASS 01 timeline and units
+SETTINGS PNG 16 RGB 1280 720 100 BLENDER_EEVEE_NEXT 8 Standard //..\04_render\SH01\####
+PASS 02 RGB16 and EEVEE settings
+PASS 03 self contained and keyed
+PASS 04 bound cameras vs shotlist
+PASS 05 two 15-bone rigs with bound geometry
+META 2750 58 313 1440 [] (0.0040492648258805275, 'TIDE', 108, 'R') (0.5157801283388248, 'TIDE', 'SUN', 618) (0.27482670902577455, 'TIDE', 'SUN', 167) (0.22755513932567, 'TIDE', 'SUN', 98)
+READ [(1, 'CAM_SH01', [1.72, 0.8013, 0.6498, 2.0393]), (73, 'CAM_SH01', [0.5628, 0.7913, 0.6516, 0.834]), (86, 'CAM_SH01', [0.366, 0.8007, 0.6598, 0.6327]), (151, 'CAM_SH01', [0.29, 0.4123, 0.6786, 0.4275]), (180, 'CAM_SH01', [0.29, 0.5001, 0.7664, 0.4172]), (270, 'CAM_SH02', [1.64, 0.6897, 0.9561, 0.4172]), (360, 'CAM_SH02', [6.5, 0.6857, 0.9523, 0.4172]), (401, 'CAM_SH03', [8.714, 0.7501, 1.0145, 0.4172]), (452, 'CAM_SH03', [11.468, 0.693, 0.9607, 0.4172]), (481, 'CAM_SH03', [13.034, 0.7463, 1.0084, 0.4172]), (541, 'CAM_SH04', [16.274, 0.6749, 0.9422, 0.4172]), (557, 'CAM_SH04', [17.138, 0.6967, 0.9648, 0.4172]), (590, 'CAM_SH04', [18.92, 0.7355, 1.0047, 0.4172]), (696, 'CAM_SH04', [19.946, 0.7684, 1.0342, 0.4172]), (720, 'CAM_SH04', [19.946, 0.7376, 1.0046, 0.4172])]
+EXTREMES [(13.858626288232415, 507, 'RIG_SUN calf.R'), (13.840101107656048, 552, 'RIG_SUN calf.L'), (13.839080848148777, 471, 'RIG_SUN calf.R'), (13.792854981619778, 426, 'RIG_SUN calf.L'), (13.790466122957564, 588, 'RIG_SUN calf.L'), (13.774412617087096, 300, 'RIG_SUN calf.L')] [(0.13335505485896493, 578, 'RIG_SUN shoe.R'), (0.13326895206352357, 569, 'RIG_SUN shoe.L'), (0.13305034305419017, 416, 'RIG_SUN shoe.R'), (0.13303165797386374, 407, 'RIG_SUN shoe.L')]
+DECK (3.176293375492096, 500, 'TIDE', 'R') (0.37949126002100575, 618) 26 (0.953895760591349, 215, 5, 15) (1.061960689042165, 696, 'TIDE', 13) 0.9359989166259766 2.4419994354248047
+CATCH (1.175120312674374e-05, 639, 'R') 1128 LIFT (1.3404056264531219e-05, 602, 'L') 1128 BONES (6.177437713361655e-06, 'SUN', 'L', 599, 'calf')
+PASS 06 both hands on the engineer from frame 157
+PASS 07 both hands supporting the thighs from frame 157
+PASS 08 approach, crouch, hoist and carry
+PASS 09 head projections and four moving cameras
+PASS 10 floor, helmet spacing, pose continuity and limb lengths
+PASS 11 crowd motion, passing and lane spacing
+PASS 12 opening door, camera continuity and boots on deck
+PASS 13 720 numbered RGB16 PNG frames
+VERIFIED EMBER
+-- test-short [expected exit code 13]
+RuntimeError: 01 timeline and units
+-- test-format [expected exit code 13]
+RuntimeError: 02 RGB16 and EEVEE settings
+-- test-cut [expected exit code 13]
+RuntimeError: 04 bound cameras vs shotlist
+-- test-grip [expected exit code 13]
+RuntimeError: 06 both hands on the engineer from frame 157
+-- test-hold [expected exit code 13]
+RuntimeError: 07 both hands supporting the thighs from frame 157
+-- test-crowd [expected exit code 13]
+RuntimeError: 11 crowd motion, passing and lane spacing
+-- test-door [expected exit code 13]
+RuntimeError: 12 opening door, camera continuity and boots on deck
+
+FFmpeg 7.1
+python 05_edit/encode.py ffmpeg
+DECODE EMBER.mp4 1280 720 30.0 s 13428267
+DECODE SH01_proxy.mp4 640 180 7.5 s 528754
+SHEET SH01 ['0001.png', '0090.png', '0180.png']
+DECODE SH02_proxy.mp4 640 180 7.5 s 622693
+SHEET SH02 ['0181.png', '0270.png', '0360.png']
+DECODE SH03_proxy.mp4 640 180 7.5 s 657476
+SHEET SH03 ['0361.png', '0450.png', '0540.png']
+DECODE SH04_proxy.mp4 640 180 7.5 s 538955
+SHEET SH04 ['0541.png', '0630.png', '0720.png']
+FINISHED

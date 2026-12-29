@@ -1,0 +1,5 @@
+shot,name,frame_in,frame_out,frames,camera,lens_in_mm,lens_out_mm
+SH01,A call from the bench,1,180,180,CAM_SH01,45,44
+SH02,Hands under knees,181,360,180,CAM_SH02,44,39
+SH03,Oncoming traffic,361,540,180,CAM_SH03,36,43
+SH04,The last few steps,541,720,180,CAM_SH04,47,40
